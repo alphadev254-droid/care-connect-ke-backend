@@ -255,7 +255,7 @@ router.get('/withdrawals', requirePermission('view_withdrawal_requests'), async 
     });
     
     let caregiverWhereClause = {
-      verificationStatus: 'APPROVED'
+      verificationStatus: 'verified'
     };
     
     // Apply region filtering for regional managers
@@ -804,7 +804,7 @@ router.delete('/users/:userId', requirePermission('delete_users'), async (req, r
 
     // Only allow deletion of inactive/deactivated users or rejected caregivers
     const isInactive = !user.isActive;
-    const isRejectedCaregiver = user.Role?.name === 'caregiver' && user.Caregiver?.verificationStatus === 'REJECTED';
+    const isRejectedCaregiver = user.Role?.name === 'caregiver' && user.Caregiver?.verificationStatus === 'rejected';
 
     if (!isInactive && !isRejectedCaregiver) {
       return res.status(403).json({
@@ -1060,7 +1060,7 @@ router.get('/withdrawals/overview', requirePermission('view_withdrawal_requests'
       ];
     }
 
-    const caregiverWhere = { verificationStatus: 'APPROVED' };
+    const caregiverWhere = { verificationStatus: 'verified' };
 
     // Apply region filtering for regional managers and accountants
     if (currentUser.Role?.name === 'regional_manager' || currentUser.Role?.name === 'Accountant') {

@@ -31,7 +31,7 @@ const requireVerifiedCaregiver = (req, res, next) => {
   }
 
   const verificationStatus = req.user.Caregiver?.verificationStatus;
-  if (!['APPROVED', 'verified'].includes(verificationStatus)) {
+  if (verificationStatus !== 'verified') {
     return res.status(403).json({
       error: 'Caregiver verification required',
       code: 'CAREGIVER_VERIFICATION_REQUIRED'

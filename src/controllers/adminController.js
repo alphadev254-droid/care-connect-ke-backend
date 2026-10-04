@@ -252,8 +252,8 @@ const getAllUsers = async (req, res, next) => {
     
     const verificationStatusMap = {
       pending: ['PENDING', 'pending'],
-      verified: ['APPROVED', 'verified'],
-      rejected: ['REJECTED', 'rejected']
+      verified: ['verified'],
+      rejected: ['rejected']
     };
 
     // Handle status filter

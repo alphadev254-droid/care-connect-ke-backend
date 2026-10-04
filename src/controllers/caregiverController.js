@@ -19,7 +19,7 @@ const asArray = (value) => {
   return [value];
 };
 
-const isLockedVerificationStatus = (status) => ['APPROVED', 'verified'].includes(status);
+const isLockedVerificationStatus = (status) => status === 'verified';
 
 const getVerificationResponse = async (userId) => {
   const updatedCaregiver = await findOwnCaregiver(userId);
@@ -147,7 +147,7 @@ const getCaregivers = async (req, res, next) => {
     let userWhereClause = { isActive: true }; // Only active users
     
     if (verified === 'true') {
-      whereClause.verificationStatus = 'APPROVED'; // Only approved caregivers
+      whereClause.verificationStatus = 'verified'; // Only approved caregivers
     }
 
     let includeClause = [
@@ -252,7 +252,7 @@ const getCaregiverById = async (req, res, next) => {
   try {
     const caregiver = await Caregiver.findByPk(req.params.id, {
       where: {
-        verificationStatus: 'APPROVED' // Only approved caregivers
+        verificationStatus: 'verified' // Only approved caregivers
       },
       include: [
         { 

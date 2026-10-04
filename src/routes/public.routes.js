@@ -21,7 +21,7 @@ router.get('/specialties', async (req, res, next) => {
             INNER JOIN caregiverspecialties cs ON c.id = cs.caregiverId
             INNER JOIN users u ON c.userId = u.id
             WHERE cs.specialtyId = Specialty.id
-            AND c.verificationStatus = 'APPROVED'
+            AND c.verificationStatus = 'verified'
             AND u.isActive = 1
           )`),
           'caregiverCount'
@@ -37,7 +37,7 @@ router.get('/specialties', async (req, res, next) => {
       include: [{
         model: Caregiver,
         required: true,
-        where: { verificationStatus: 'APPROVED' }
+        where: { verificationStatus: 'verified' }
       }]
     });
 
@@ -99,7 +99,7 @@ router.get('/caregivers', async (req, res, next) => {
 
     // Build where clause for Caregiver (location filters + verification status)
     let caregiverWhereClause = {
-      verificationStatus: 'APPROVED' // Only show approved caregivers to public
+      verificationStatus: 'verified' // Only show approved caregivers to public
     };
 
     if (region) {
@@ -239,7 +239,7 @@ router.get('/stats', async (req, res, next) => {
     const caregiverRole = await Role.findOne({ where: { name: 'caregiver' } });
     const realCaregivers = caregiverRole ? await User.count({
       where: { role_id: caregiverRole.id, isActive: true },
-      include: [{ model: Caregiver, required: true, where: { verificationStatus: 'APPROVED' } }]
+      include: [{ model: Caregiver, required: true, where: { verificationStatus: 'verified' } }]
     }) : 0;
 
     // Real completed sessions count

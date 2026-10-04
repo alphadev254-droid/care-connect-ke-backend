@@ -15,7 +15,8 @@
     "add-location-fields": "node src/scripts/addLocationFields.js",
     "add-cancellation-fields": "node src/scripts/addCancellationFields.js",
     "migrate:caregiver-verification": "node src/scripts/addCaregiverDateOfBirth.js",
-    "db:migrate-caregiver-credentials": "node src/scripts/migrateCaregiverCredentials.js"
+    "db:migrate-caregiver-credentials": "node src/scripts/migrateCaregiverCredentials.js",
+    "db:fix-caregiver-verification": "node src/scripts/normalizeCaregiverVerificationStatus.js"
   },
   "keywords": [],
   "author": "",
