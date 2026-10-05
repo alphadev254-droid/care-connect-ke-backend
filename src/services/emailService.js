@@ -14,10 +14,10 @@ const transporter = nodemailer.createTransport({
 
 const sendEmail = async (to, subject, html) => {
   try {
-    console.log('🔄 Attempting to send email...');
-    console.log('📧 To:', to);
-    console.log('📝 Subject:', subject);
-    console.log('📤 From:', `${process.env.MAIL_FROM_NAME} <${process.env.MAIL_FROM_ADDRESS}>`);
+    console.log('Attempting to send email...');
+    console.log('To:', to);
+    console.log('Subject:', subject);
+    console.log('From:', `${process.env.MAIL_FROM_NAME} <${process.env.MAIL_FROM_ADDRESS}>`);
 
     const info = await transporter.sendMail({
       from: `${process.env.MAIL_FROM_NAME} <${process.env.MAIL_FROM_ADDRESS}>`,
@@ -26,12 +26,12 @@ const sendEmail = async (to, subject, html) => {
       html,
     });
 
-    console.log('✅ Email sent successfully!');
-    console.log('📨 Message ID:', info.messageId);
+    console.log('Email sent successfully.');
+    console.log('Message ID:', info.messageId);
     logger.info(`Email sent: ${info.messageId}`);
     return { id: info.messageId };
   } catch (error) {
-    console.error('💥 Email sending failed:', error);
+    console.error('Email sending failed:', error);
     logger.error('Email sending failed:', error);
     throw error;
   }
@@ -72,7 +72,7 @@ const sendAppointmentConfirmation = async (patientEmail, appointmentDetails) => 
     <body>
       <div class="container">
         <div class="header">
-          <h1>✓ Appointment Confirmed</h1>
+          <h1>Appointment Confirmed</h1>
         </div>
         <div class="content">
           <p>Dear Patient,</p>
@@ -101,7 +101,7 @@ const sendAppointmentConfirmation = async (patientEmail, appointmentDetails) => 
 
           ${appointmentDetails.jitsiMeetingUrl ? `
           <div class="video-box">
-            <h3 style="margin: 0 0 15px 0; color: #047857; font-size: 18px;">🎥 Video Consultation Link</h3>
+            <h3 style="margin: 0 0 15px 0; color: #047857; font-size: 18px;">Video Consultation Link</h3>
             <p style="margin: 0 0 10px 0; font-size: 14px;">Join your video consultation at the scheduled time using the link below:</p>
             <center>
               <a href="${appointmentDetails.jitsiMeetingUrl}" class="button video-button" style="color: white !important;">Join Video Call</a>
@@ -158,7 +158,7 @@ const sendStatusAlert = async (recipientEmail, alertDetails) => {
     <body>
       <div class="container">
         <div class="header">
-          <h1>⚠️ Patient Status Alert</h1>
+          <h1>Patient Status Alert</h1>
         </div>
         <div class="content">
           <p><strong>URGENT:</strong> A patient status alert has been triggered.</p>
@@ -306,7 +306,7 @@ const sendCaregiverVerificationNotification = async (email, firstName) => {
     <body>
       <div class="container">
         <div class="header">
-          <h1>✅ Account Verified</h1>
+          <h1>Account Verified</h1>
         </div>
         <div class="content">
           <p>Dear ${firstName},</p>
@@ -314,7 +314,7 @@ const sendCaregiverVerificationNotification = async (email, firstName) => {
           <p>Your account is now fully verified and you can start providing healthcare services through ${systemName}.</p>
 
           <div class="action-box">
-            <h3>📅 Important: Set Your Availability</h3>
+            <h3>Important: Set Your Availability</h3>
             <p>To start receiving appointment bookings, please log in to your account and set your availability schedule. Patients can only book appointments during your available time slots.</p>
             <center>
               <a href="${frontendUrl}/dashboard/schedule" class="button" style="color: white !important;">Set Your Availability</a>
@@ -355,7 +355,7 @@ const sendCaregiverRejectionNotification = async (email, firstName, reason) => {
     <body>
       <div class="container">
         <div class="header">
-          <h1>⚠️ Verification Update</h1>
+          <h1>Verification Update</h1>
         </div>
         <div class="content">
           <p>Dear ${firstName},</p>
@@ -401,7 +401,7 @@ const sendAccountStatusNotification = async (email, firstName, isActive) => {
     <body>
       <div class="container">
         <div class="header">
-          <h1>${isActive ? '✅' : '❌'} Account ${status}</h1>
+          <h1>Account ${status}</h1>
         </div>
         <div class="content">
           <p>Dear ${firstName},</p>
@@ -446,7 +446,7 @@ const sendPasswordResetEmail = async (email, firstName, resetUrl) => {
     <body>
       <div class="container">
         <div class="header">
-          <h1>🔐 Password Reset</h1>
+          <h1>Password Reset</h1>
         </div>
         <div class="content">
           <p>Hello ${firstName},</p>
@@ -461,7 +461,7 @@ const sendPasswordResetEmail = async (email, firstName, resetUrl) => {
           </div>
 
           <div class="warning">
-            <strong>⚠️ Security Notice:</strong>
+            <strong>Security Notice:</strong>
             <p style="margin: 8px 0 0 0;">If you didn't request this password reset, please ignore this email. Your password will remain unchanged.</p>
           </div>
 
@@ -518,7 +518,7 @@ const sendPaymentConfirmation = async (patientEmail, paymentDetails) => {
     <body>
       <div class="container">
         <div class="header">
-          <h1>✓ Payment Confirmed</h1>
+          <h1>Payment Confirmed</h1>
         </div>
         <div class="content">
           <p>Dear ${paymentDetails.patientName},</p>
@@ -553,7 +553,7 @@ const sendPaymentConfirmation = async (patientEmail, paymentDetails) => {
 
           ${paymentDetails.jitsiMeetingUrl ? `
           <div class="video-box">
-            <h3 style="margin: 0 0 15px 0; color: #047857; font-size: 18px;">🎥 Video Consultation Link</h3>
+            <h3 style="margin: 0 0 15px 0; color: #047857; font-size: 18px;">Video Consultation Link</h3>
             <p style="margin: 0 0 10px 0; font-size: 14px;">Your secure video consultation link is ready! Join at your appointment time:</p>
             <center>
               <a href="${paymentDetails.jitsiMeetingUrl}" class="button video-button" style="color: white !important;">Join Video Call</a>
@@ -611,7 +611,7 @@ const sendPaymentFailureNotification = async (patientEmail, paymentDetails) => {
     <body>
       <div class="container">
         <div class="header">
-          <h1>✗ Payment Failed</h1>
+          <h1>Payment Failed</h1>
         </div>
         <div class="content">
           <p>Dear ${paymentDetails.patientName},</p>
@@ -701,7 +701,7 @@ const sendBookingExpiredNotification = async (patientEmail, bookingDetails) => {
     <body>
       <div class="container">
         <div class="header">
-          <h1>⏱ Booking Expired</h1>
+          <h1>Booking Expired</h1>
         </div>
         <div class="content">
           <p>Dear ${bookingDetails.patientName},</p>
@@ -782,7 +782,7 @@ const sendRescheduleNotification = async (recipientEmail, recipientName, resched
     <body>
       <div class="container">
         <div class="header">
-          <h1>📅 Appointment Rescheduled</h1>
+          <h1>Appointment Rescheduled</h1>
         </div>
         <div class="content">
           <p>Dear ${recipientName},</p>
@@ -805,7 +805,7 @@ const sendRescheduleNotification = async (recipientEmail, recipientName, resched
 
           ${jitsiMeetingUrl ? `
           <div class="video-box">
-            <h3 style="margin: 0 0 15px 0; color: #047857; font-size: 18px;">🎥 Video Consultation Link</h3>
+            <h3 style="margin: 0 0 15px 0; color: #047857; font-size: 18px;">Video Consultation Link</h3>
             <p style="margin: 0 0 10px 0; font-size: 14px;">Your video consultation link remains the same. Join at the NEW appointment time:</p>
             <center>
               <a href="${jitsiMeetingUrl}" class="button video-button" style="color: white !important;">Join Video Call</a>
@@ -862,7 +862,7 @@ const sendCancellationNotification = async (recipientEmail, recipientName, appoi
     <body>
       <div class="container">
         <div class="header">
-          <h1>❌ Appointment Cancelled</h1>
+          <h1>Appointment Cancelled</h1>
         </div>
         <div class="content">
           <p>Dear ${recipientName},</p>
@@ -931,7 +931,7 @@ const sendUserWelcomeEmail = async (userDetails) => {
     <body>
       <div class="container">
         <div class="header">
-          <h1>🎉 Welcome to ${systemName}</h1>
+          <h1>Welcome to ${systemName}</h1>
         </div>
         <div class="content">
           <p>Dear ${firstName} ${lastName},</p>
@@ -963,7 +963,7 @@ const sendUserWelcomeEmail = async (userDetails) => {
           </div>
 
           <div class="warning">
-            <strong>🔒 Security Notice:</strong>
+            <strong>Security Notice:</strong>
             <p style="margin: 8px 0 0 0;">For security reasons, please change your password immediately after your first login. Keep your credentials secure and do not share them with anyone.</p>
           </div>
 
@@ -1031,7 +1031,7 @@ const sendCaregiverAppointmentNotification = async (caregiverEmail, appointmentD
     <body>
       <div class="container">
         <div class="header">
-          <h1>🆕 New Appointment Scheduled</h1>
+          <h1>New Appointment Scheduled</h1>
         </div>
         <div class="content">
           <p>Dear ${appointmentDetails.caregiverName},</p>
@@ -1066,7 +1066,7 @@ const sendCaregiverAppointmentNotification = async (caregiverEmail, appointmentD
 
           ${appointmentDetails.jitsiMeetingUrl ? `
           <div class="video-box">
-            <h3 style="margin: 0 0 15px 0; color: #047857; font-size: 18px;">🎥 Video Consultation Link</h3>
+            <h3 style="margin: 0 0 15px 0; color: #047857; font-size: 18px;">Video Consultation Link</h3>
             <p style="margin: 0 0 10px 0; font-size: 14px;">Join the video consultation at the scheduled time using your secure link:</p>
             <center>
               <a href="${appointmentDetails.jitsiMeetingUrl}" class="button video-button" style="color: white !important;">Join Video Call</a>
@@ -1135,7 +1135,7 @@ const sendDataProtectionNotification = async (userData) => {
     <body>
       <div class="container">
         <div class="header">
-          <h1>🛡️ Data Protection Policy Acknowledgment</h1>
+          <h1>Data Protection Policy Acknowledgment</h1>
           <p style="margin: 10px 0 0 0; opacity: 0.9;">${systemName} Healthcare Platform</p>
         </div>
         
@@ -1175,7 +1175,7 @@ const sendDataProtectionNotification = async (userData) => {
           </div>
           
           <div class="highlight">
-            <h3>📧Communication Preferences:</h3>
+            <h3>Communication Preferences:</h3>
             <p>You will receive automated email notifications regarding:</p>
             <ul>
               <li>Account status updates and security notifications</li>
@@ -1197,7 +1197,7 @@ const sendDataProtectionNotification = async (userData) => {
           </div>
           
           <div class="usage-box">
-            <h3>📋 Account Details:</h3>
+            <h3>Account Details:</h3>
             <div class="detail-row">
               <strong>Email:</strong>
               <span>${email}</span>
@@ -1258,7 +1258,7 @@ const sendCustomMessageToCaregiver = async (caregiverEmail, caregiverFirstName, 
     <body>
       <div class="container">
         <div class="header">
-          <h1>📧 Message from ${systemName}</h1>
+          <h1>Message from ${systemName}</h1>
         </div>
         <div class="content">
           <p>Dear ${caregiverFirstName},</p>
@@ -1373,7 +1373,7 @@ const sendWithdrawalSuccessEmail = async (caregiverEmail, withdrawalDetails) => 
     <body>
       <div class="container">
         <div class="header">
-          <h1>✅ Withdrawal Successful</h1>
+          <h1>Withdrawal Successful</h1>
         </div>
         <div class="content">
           <p>Dear ${withdrawalDetails.caregiverName},</p>
@@ -1460,7 +1460,7 @@ const sendReferralInvitation = async (details) => {
     <body>
       <div class="container">
         <div class="header">
-          <h1>🌟 You've Been Referred to ${systemName}</h1>
+          <h1>You've Been Referred to ${systemName}</h1>
         </div>
         <div class="content">
           <p>Hello,</p>
@@ -1468,7 +1468,7 @@ const sendReferralInvitation = async (details) => {
 
           ${personalMessage ? `
           <div class="message-box">
-            <h3 style="margin: 0 0 10px 0; color: #856404;">📝 Personal Message from ${caregiverName}:</h3>
+            <h3 style="margin: 0 0 10px 0; color: #856404;">Personal Message from ${caregiverName}:</h3>
             <p style="margin: 0; font-style: italic;">"${personalMessage}"</p>
           </div>
           ` : ''}
@@ -1476,11 +1476,11 @@ const sendReferralInvitation = async (details) => {
           <div class="highlight-box">
             <h3 style="margin: 0 0 15px 0; color: #667eea;">Why Choose ${systemName}?</h3>
             <ul style="margin: 0;">
-              <li>✅ <strong>Verified Healthcare Professionals</strong> - All caregivers are credential-verified</li>
-              <li>🏠 <strong>Convenient Home Care Services</strong> - Healthcare at your doorstep</li>
-              <li>📹 <strong>Secure Video Consultations</strong> - Connect from anywhere</li>
-              <li>⏰ <strong>Easy Appointment Scheduling</strong> - Book at your convenience</li>
-              <li>💳 <strong>Secure Payment Processing</strong> - Safe and reliable transactions</li>
+              <li><strong>Verified Healthcare Professionals</strong> - All caregivers are credential-verified</li>
+              <li><strong>Convenient Home Care Services</strong> - Healthcare at your doorstep</li>
+              <li><strong>Secure Video Consultations</strong> - Connect from anywhere</li>
+              <li><strong>Easy Appointment Scheduling</strong> - Book at your convenience</li>
+              <li><strong>Secure Payment Processing</strong> - Safe and reliable transactions</li>
             </ul>
           </div>
 
